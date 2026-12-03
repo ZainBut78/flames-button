@@ -65,16 +65,22 @@ export function enforceRateLimit(rule: RateLimitRule, identity: string) {
   if (limited) throw new AppError('RATE_LIMITED', 'Too many requests, please try again shortly', { details: { retryAfter } })
 }
 
-/** The only header we trust for the client IP. Nginx must overwrite it: `proxy_set_header X-Real-IP $remote_addr;` */
+/** Preferred client-IP header. Our own Nginx (VPS) sets it: `proxy_set_header X-Real-IP $remote_addr;` */
 export const CLIENT_IP_HEADER = 'x-real-ip'
 
 /**
- * Client IP, from the header our own reverse proxy sets.
+ * Client IP for rate limiting.
  *
- * X-Forwarded-For is deliberately NOT used: clients can send it themselves,
- * and Nginx's `$proxy_add_x_forwarded_for` appends the real IP at the end —
- * trusting the first entry would let anyone dodge rate limits with a fake IP.
+ * 1. `X-Real-IP` when present (set by our own reverse proxy).
+ * 2. Otherwise the LAST `X-Forwarded-For` entry — the address the hosting provider's proxy
+ *    (e.g. Hostinger's web server in front of Node.js apps) actually saw. Earlier entries are
+ *    ignored on purpose: clients can send X-Forwarded-For themselves, so trusting the first
+ *    entry would let anyone dodge rate limits with a fake IP.
+ * The app port must never be reachable directly, only through that proxy.
  */
 export function clientIp(headers: Headers): string {
-  return headers.get(CLIENT_IP_HEADER)?.trim() || 'unknown'
+  const real = headers.get(CLIENT_IP_HEADER)?.trim()
+  if (real) return real
+  const last = headers.get('x-forwarded-for')?.split(',').pop()?.trim()
+  return last || 'unknown'
 }

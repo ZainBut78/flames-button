@@ -181,6 +181,9 @@ The checkout UI can also use the Server Actions in `app/actions/checkout.ts`
 
 ## 3. Deploying to a Hostinger VPS
 
+> **flamesburton.uk runs on Hostinger Business hosting, not a VPS. Follow [deploy.md](deploy.md).**
+> The steps below are kept for a future move to a VPS.
+
 Recommended: a VPS running Ubuntu 24.04 LTS.
 
 1. **Server basics**
@@ -281,7 +284,7 @@ SMTP sending, and Google sign-in (needs an OAuth client).
 
 **Launch checklist for flamesburton.uk**
 1. DNS: point the domain's A record (and www) at the VPS; `APP_URL=https://flamesburton.uk`.
-2. Follow section 3. Make sure Nginx sends `X-Real-IP`.
+2. Follow [deploy.md](deploy.md) (Hostinger Business hosting + GitHub Actions).
 3. Run `corepack pnpm db:clear-demo-reviews` so no sample ratings can ever show.
 4. Fill in `lib/business.ts` (legal name, company number, VAT, ICO registration, email) and set
    `WHATSAPP_NUMBER`.

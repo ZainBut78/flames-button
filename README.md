@@ -19,6 +19,6 @@ Checks: `corepack pnpm typecheck`, `corepack pnpm test`, and against a running b
 
 ## Docs
 
-- [docs/deploy.md](docs/deploy.md): CI/CD with GitHub Actions to a Hostinger VPS (flamesburton.uk)
+- [docs/deploy.md](docs/deploy.md): CI/CD with GitHub Actions to Hostinger Business hosting (flamesburton.uk)
 - [docs/backend-runbook.md](docs/backend-runbook.md): setup, API reference, admin panel, launch checklist
 - [docs/backend-design.md](docs/backend-design.md): architecture and data model

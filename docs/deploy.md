@@ -1,95 +1,121 @@
-# Deploying flamesburton.uk (GitHub Actions → Hostinger VPS)
+# Deploying flamesburton.uk (GitHub Actions → Hostinger Business hosting)
 
 ```
-push to main ─► CI: typecheck · unit tests · migrate+seed a throwaway MySQL · build · end-to-end smoke test
-                 │ (all green)
+push to main ─► GitHub Actions CI: typecheck · unit tests · migrate + seed a throwaway MySQL
+                 · build · start the app · end-to-end smoke test
+                 │ all green
                  ▼
-               Deploy: package the commit → scp to VPS → deploy/remote-deploy.sh
-                       new release folder · pnpm install · db:migrate · build · switch `current`
-                       · pm2 reload · health check (automatic rollback if unhealthy)
+               main is fast-forwarded to the `production` branch
+                 │ Hostinger's GitHub integration watches `production`
+                 ▼
+               Hostinger: install (pnpm) → `pnpm build` (runs DB migrations first) → restart the app
 ```
 
-Pull requests run CI only. Pushes to `main` run CI and then deploy. Nothing deploys if a check fails.
+Pull requests run CI only. A red check never reaches the live site, because Hostinger only
+deploys the `production` branch and only the pipeline moves it.
 
-## One-time setup
+## One-time setup in hPanel
 
-### 1. VPS (Hostinger → VPS → Ubuntu 24.04, at least 2 GB RAM; the Next.js build needs it)
+### 1. MySQL database
+hPanel → **Websites → flamesburton.uk → Databases → MySQL Databases**: create a database and a user.
+Note the full names (they look like `u123456789_flames`) and the password. The host is `localhost`.
 
-On your own computer, make a key pair just for GitHub Actions:
+Connection string (URL-encode special characters in the password, e.g. `@` → `%40`, `#` → `%23`):
 
-```bash
-ssh-keygen -t ed25519 -f flamesburton-deploy -N "" -C "github-actions"
+```
+mysql://u123456789_flames:PASSWORD@localhost:3306/u123456789_flames
 ```
 
-Copy `deploy/server-setup.sh` to the server and run it as root, passing the **public** key:
+### 2. Node.js web app
+hPanel → **Websites → Add website → Node.js app → Import from GitHub**. Authorise the Hostinger
+GitHub app for `ZainBut78/flames-button`, then:
 
-```bash
-scp deploy/server-setup.sh root@<VPS_IP>:/root/
-ssh root@<VPS_IP>
-DEPLOY_PUBKEY="$(cat <<'K'
-<paste the contents of flamesburton-deploy.pub>
-K
-)" LE_EMAIL=you@example.com bash /root/server-setup.sh
-```
-
-It installs Node 24, pnpm, PM2, MySQL 8, Nginx and Certbot; creates the `deploy` user, the
-`/var/www/flamesburton` folders, the database and its user, and `shared/.env` with generated
-secrets; adds cron jobs (emails every minute, order expiry every 5 minutes, nightly backups to
-`/var/backups/flamesburton`); and gets an HTTPS certificate if DNS already points at the server.
-
-### 2. DNS (wherever flamesburton.uk is registered)
-
-| Type | Name | Value |
-| --- | --- | --- |
-| A | `@` | `<VPS_IP>` |
-| A | `www` | `<VPS_IP>` |
-
-When it resolves (`nslookup flamesburton.uk`), run `server-setup.sh` again to get the certificate.
-
-### 3. Production settings
-
-As root on the server: `nano /var/www/flamesburton/shared/.env`. Fill in at least
-`SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD`. Add SMTP (Hostinger mailbox: `smtp.hostinger.com`,
-port 465), Stripe keys and `WHATSAPP_NUMBER` when you have them. After changing `.env`, redeploy
-(re-run the workflow) so the build picks it up.
-
-### 4. GitHub secrets
-
-Repo → Settings → Secrets and variables → Actions → New repository secret:
-
-| Secret | Value |
+| Setting | Value |
 | --- | --- |
-| `SSH_HOST` | VPS IP |
-| `SSH_USER` | `deploy` |
-| `SSH_PRIVATE_KEY` | contents of `flamesburton-deploy` (the private key) |
-| `SSH_KNOWN_HOSTS` | output of `ssh-keyscan -H <VPS_IP>` |
-| `SSH_PORT` | only if SSH is not on 22 |
+| Branch | `production` (the pipeline creates it after the first green run on `main`) |
+| Framework / application type | Next.js |
+| Node.js version | 24 (22 also works) |
+| Package manager | pnpm (detected from `pnpm-lock.yaml`) |
+| Build script | `build` |
+| Domain | flamesburton.uk |
 
-Also create the environment **production** (Settings → Environments) if you want deploys to need a
-manual approval.
+### 3. Environment variables (same screen, or later under the app's settings)
+Add these (you can paste them as `KEY=VALUE` lines or import a file). They are available at build
+time and at runtime. **Do not set `NODE_ENV`**: the build needs the dev tools (TypeScript, tsx).
 
-### 5. First deploy
-
-Push to `main` (or Actions → CI / CD → Run workflow). When it is green, seed once:
-
-```bash
-ssh deploy@<VPS_IP>
-cd /var/www/flamesburton/current && corepack pnpm db:seed
+```
+APP_URL=https://flamesburton.uk
+DATABASE_URL=mysql://u123456789_flames:PASSWORD@localhost:3306/u123456789_flames
+DB_POOL_LIMIT=5
+BETTER_AUTH_SECRET=<48+ random characters>
+CRON_SECRET=<40 random characters>
+UPLOAD_DIR=/home/u123456789/domains/flamesburton.uk/storage/uploads
+MIGRATE_ON_BUILD=true
+SEED_ON_BUILD=true
+SEED_ADMIN_EMAIL=<your admin email>
+SEED_ADMIN_PASSWORD=<strong password, 10+ characters>
+EMAIL_FROM=Flames Burton <orders@flamesburton.uk>
+SMTP_HOST=smtp.hostinger.com
+SMTP_PORT=465
+SMTP_USER=orders@flamesburton.uk
+SMTP_PASS=<mailbox password>
+WHATSAPP_NUMBER=
+STRIPE_SECRET_KEY=
+STRIPE_WEBHOOK_SECRET=
+NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=
 ```
 
-Then open https://flamesburton.uk/admin and sign in with the seed admin.
+- Make the two secrets with: `node -e "console.log(require('crypto').randomBytes(36).toString('base64url'))"`.
+- `UPLOAD_DIR`: your real home path is shown in hPanel → File Manager (it starts `/home/u…`).
+  It **must be outside** the app's build folder, because Hostinger replaces the app on every deploy
+  and photos stored inside it would be deleted.
+- **After the first successful deploy, set `SEED_ON_BUILD=false`.** The seed resets the menu, opening
+  hours and delivery areas to the defaults in `server/db/data/`, so leaving it on would undo admin edits.
+  `MIGRATE_ON_BUILD=true` stays on: it only applies new migrations.
+
+### 4. Domain + SSL
+If flamesburton.uk is registered at Hostinger, it is connected when you pick it for the app. If it
+is registered somewhere else, point its nameservers to Hostinger (or the A record to the IP hPanel
+shows). Then hPanel → **Security → SSL** → install the free SSL certificate.
+
+### 5. Cron jobs (hPanel → Advanced → Cron Jobs)
+
+| Schedule | Command |
+| --- | --- |
+| every minute (`* * * * *`) | `curl -fsS -X POST -H "Authorization: Bearer <CRON_SECRET>" https://flamesburton.uk/api/cron/email-outbox` |
+| every 5 minutes (`*/5 * * * *`) | `curl -fsS -X POST -H "Authorization: Bearer <CRON_SECRET>" https://flamesburton.uk/api/cron/expire-orders` |
+
+### 6. First release
+Push to `main` (or GitHub → Actions → CI / CD → Run workflow). When CI is green, the `production`
+branch is created and Hostinger builds it. Then open https://flamesburton.uk/admin and sign in
+with `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD`. Finally set `SEED_ON_BUILD=false`.
 
 ## Day to day
 
-- **Deploy:** merge or push to `main`.
-- **Roll back:** `ssh deploy@<VPS_IP>`, then
-  `ln -sfn /var/www/flamesburton/releases/<older> /var/www/flamesburton/current && pm2 reload flamesburton`.
-  The last 5 releases are kept.
-- **Logs:** `pm2 logs flamesburton`. **Status:** `pm2 status`.
-- **Backups:** `/var/backups/flamesburton` (14 days). Copy them off the server regularly.
+- **Release:** push or merge to `main`. The site updates a few minutes after CI is green.
+- **Logs and build output:** hPanel → the Node.js app → Deployments / Runtime logs.
+- **Roll back:** in hPanel redeploy an earlier deployment, or reset `production` to an older commit
+  (`git push origin <old-sha>:production --force`) and Hostinger rebuilds it.
+- **Backups:** hPanel → Backups (daily, includes the database). Also download the uploads folder
+  now and then.
+
+## Things to check on the first deploy
+
+- **Database type:** Hostinger shared hosting may run MariaDB instead of MySQL 8. The app is written
+  to work with both (JSON columns parse either way), but watch the first build log for migration errors.
+- **Visitor IPs for rate limiting:** the app uses `X-Real-IP` or, failing that, the last
+  `X-Forwarded-For` entry that Hostinger's proxy adds. If sign-in ever says "Too many requests" for
+  everyone at once, tell the developer. It would mean the proxy sends neither header.
+- **Limits on the Business plan:** a request is cut off after 120 s, and install and build each have
+  15 minutes. All sites on the plan share 120 processes, and one Next.js app uses about 10.
 
 ## Before going live
 
-See `docs/backend-runbook.md` §5: clear demo reviews (`corepack pnpm db:clear-demo-reviews`), fill in
-`lib/business.ts`, set up the Stripe webhook `https://flamesburton.uk/api/webhooks/stripe`, add SPF/DKIM/DMARC
-for the mail domain, and place one real test order.
+See `docs/backend-runbook.md` §5: run `db:clear-demo-reviews` (or never run the demo seed in production),
+fill in `lib/business.ts`, set up the Stripe webhook `https://flamesburton.uk/api/webhooks/stripe`, add
+SPF/DKIM/DMARC for the mail domain (hPanel → Emails → DNS settings), and place one real test order.
+
+Sources: [Hostinger Node.js docs: Next.js](https://docs.hostinger.com/node.js/overview-1/next),
+[build settings](https://docs.hostinger.com/node.js/build-settings),
+[environment variables](https://docs.hostinger.com/node.js/environment-variables),
+[limits](https://www.hostinger.com/support/hostinger-node-js-limits-for-web-and-cloud-plans/).

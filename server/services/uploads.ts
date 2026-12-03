@@ -19,9 +19,19 @@ const TYPES = {
 } as const
 type Ext = keyof typeof TYPES
 
+let warned = false
+
+/**
+ * Where uploaded photos are kept. In production set UPLOAD_DIR to a folder OUTSIDE the app:
+ * hosts like Hostinger replace the app folder on every deploy, which would delete the photos.
+ */
 export function uploadDir() {
+  if (!process.env.UPLOAD_DIR && process.env.NODE_ENV === 'production' && !warned) {
+    warned = true
+    console.warn('[uploads] UPLOAD_DIR is not set — photos are saved inside the app folder and may be lost on the next deploy.')
+  }
   // Runtime data folder, not part of the bundle — tell Turbopack not to trace it.
-  return path.resolve(process.env.UPLOAD_DIR ?? path.join(/* turbopackIgnore: true */ process.cwd(), 'storage', 'uploads'))
+  return path.resolve(process.env.UPLOAD_DIR || path.join(/* turbopackIgnore: true */ process.cwd(), 'storage', 'uploads'))
 }
 
 /** Detect the real image type from its first bytes — never trust the filename or Content-Type. */

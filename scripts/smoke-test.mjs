@@ -436,7 +436,7 @@ try {
     }
     if (uploadedFile) {
       const { rm } = await import('node:fs/promises')
-      const dir = process.env.UPLOAD_DIR ?? 'storage/uploads'
+      const dir = process.env.UPLOAD_DIR || 'storage/uploads'
       await rm(`${dir}/${uploadedFile.split('/').pop()}`, { force: true })
     }
     await db.query("DELETE FROM verifications WHERE value IN (SELECT id FROM users WHERE email LIKE '%@smoke.test')")

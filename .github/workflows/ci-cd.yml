@@ -1,11 +1,7 @@
-# CI on every push / pull request; deploy to the Hostinger VPS when `main` is green.
-#
-# Repository secrets needed for the deploy job (Settings → Secrets and variables → Actions):
-#   SSH_HOST         VPS IP or hostname
-#   SSH_USER         deploy user created by deploy/server-setup.sh (default: deploy)
-#   SSH_PRIVATE_KEY  private key whose public half is in ~deploy/.ssh/authorized_keys
-#   SSH_KNOWN_HOSTS  output of: ssh-keyscan -H <SSH_HOST>
-#   SSH_PORT         optional, defaults to 22
+# CI on every push / pull request. When `main` is green, it is fast-forwarded to the
+# `production` branch — Hostinger (Business hosting, Node.js web app) is connected to that
+# branch through its GitHub integration and rebuilds + redeploys automatically on every push to it.
+# So: nothing reaches flamesburton.uk unless typecheck, tests, build and the e2e smoke test pass.
 name: CI / CD
 
 on:
@@ -80,12 +76,13 @@ jobs:
         if: failure()
         run: tail -n 200 next.log || true
 
-  deploy:
-    name: Deploy to flamesburton.uk
+  promote:
+    name: Release to production branch (Hostinger deploys it)
     needs: ci
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    permissions:
+      contents: write
     environment:
       name: production
       url: https://flamesburton.uk
@@ -94,48 +91,20 @@ jobs:
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-      - name: Check deploy secrets are set
-        id: secrets
-        env:
-          SSH_HOST: ${{ secrets.SSH_HOST }}
-          SSH_USER: ${{ secrets.SSH_USER }}
-          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
-          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+      - name: Fast-forward production to this commit
         run: |
-          missing=""
-          for v in SSH_HOST SSH_USER SSH_PRIVATE_KEY SSH_KNOWN_HOSTS; do [ -n "${!v}" ] || missing="$missing $v"; done
-          if [ -n "$missing" ]; then
-            echo "::warning::Deploy skipped — missing repository secrets:$missing (see docs/deploy.md)"
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "ready=true" >> "$GITHUB_OUTPUT"
-          fi
+          git push origin "$GITHUB_SHA:refs/heads/production"
+          echo "Released ${GITHUB_SHA::7} to the production branch — Hostinger now builds and deploys it." >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Set up SSH
-        if: steps.secrets.outputs.ready == 'true'
+      - name: Wait for the live site
         run: |
-          mkdir -p ~/.ssh && chmod 700 ~/.ssh
-          printf '%s\n' "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_deploy && chmod 600 ~/.ssh/id_deploy
-          printf '%s\n' "${{ secrets.SSH_KNOWN_HOSTS }}" > ~/.ssh/known_hosts && chmod 644 ~/.ssh/known_hosts
-
-      - name: Package this commit
-        if: steps.secrets.outputs.ready == 'true'
-        run: git archive --format=tar.gz -o release.tgz "$GITHUB_SHA"
-
-      - name: Upload and release on the server
-        if: steps.secrets.outputs.ready == 'true'
-        env:
-          HOST: ${{ secrets.SSH_HOST }}
-          USER: ${{ secrets.SSH_USER }}
-          PORT: ${{ secrets.SSH_PORT || '22' }}
-        run: |
-          SSH="ssh -i ~/.ssh/id_deploy -p $PORT -o BatchMode=yes"
-          scp -i ~/.ssh/id_deploy -P "$PORT" -o BatchMode=yes release.tgz "$USER@$HOST:/tmp/flamesburton-$GITHUB_SHA.tgz"
-          $SSH "$USER@$HOST" "bash -s -- $GITHUB_SHA" < deploy/remote-deploy.sh
-
-      - name: Check the live site
-        if: steps.secrets.outputs.ready == 'true'
-        run: |
-          for i in $(seq 1 10); do curl -fsS https://flamesburton.uk/api/health && exit 0; sleep 3; done
-          echo "::warning::https://flamesburton.uk/api/health did not answer (DNS/SSL not set up yet?)"
+          # Hostinger builds take a few minutes; this only warns, it can't fail the release.
+          sleep 60
+          for i in $(seq 1 40); do
+            if curl -fsS https://flamesburton.uk/api/health > /dev/null; then echo "✓ flamesburton.uk is up"; exit 0; fi
+            sleep 15
+          done
+          echo "::warning::https://flamesburton.uk/api/health did not answer within ~11 minutes — check the build log in hPanel."
