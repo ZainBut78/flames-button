@@ -1,0 +1,36 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (the example file is committed, real secrets never are)
+.env*
+!.env.example
+
+# raw scrape of the old site — the .har holds personal phone numbers and session data; never commit it.
+# The cleaned result lives in server/db/data/menu.json + public/menu/.
+/flameburtton data scraping/
+*.har
+
+# uploaded product images (back these up with the database)
+/storage/
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts

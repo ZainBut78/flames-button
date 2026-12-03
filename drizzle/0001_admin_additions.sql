@@ -1,0 +1,2 @@
+ALTER TABLE `email_outbox` MODIFY COLUMN `template` enum('order_confirmation','order_accepted','order_ready','order_out_for_delivery','order_cancelled','order_refunded','verify_email','reset_password','staff_invite') NOT NULL;--> statement-breakpoint
+CREATE INDEX `orders_phone_idx` ON `orders` (`customer_phone`,`id`);

@@ -1,0 +1,131 @@
+# CI on every push / pull request; deploy to the Hostinger VPS when `main` is green.
+#
+# Repository secrets needed for the deploy job (Settings → Secrets and variables → Actions):
+#   SSH_HOST         VPS IP or hostname
+#   SSH_USER         deploy user created by deploy/server-setup.sh (default: deploy)
+#   SSH_PRIVATE_KEY  private key whose public half is in ~deploy/.ssh/authorized_keys
+#   SSH_KNOWN_HOSTS  output of: ssh-keyscan -H <SSH_HOST>
+#   SSH_PORT         optional, defaults to 22
+name: CI / CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: '24'
+
+jobs:
+  ci:
+    name: Typecheck, test, build, end-to-end
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: ci-root-pass
+          MYSQL_DATABASE: flames_burton
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -pci-root-pass"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      APP_URL: http://localhost:3000
+      DATABASE_URL: mysql://root:ci-root-pass@127.0.0.1:3306/flames_burton
+      BETTER_AUTH_SECRET: ci-only-secret-not-used-anywhere-else-0123456789
+      CRON_SECRET: ci-cron-secret
+      SEED_ADMIN_EMAIL: admin@ci.test
+      SEED_ADMIN_PASSWORD: ci-admin-password-123
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Enable pnpm (version from package.json)
+        run: corepack enable && pnpm --version
+
+      - name: Cache pnpm store
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/share/pnpm/store
+          key: pnpm-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: pnpm-${{ runner.os }}-
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test
+
+      - name: Migrate + seed the CI database
+        run: pnpm db:migrate && pnpm db:seed
+
+      - name: Build
+        run: pnpm build
+
+      - name: Start the app and run the end-to-end smoke test
+        run: |
+          pnpm start > next.log 2>&1 &
+          for i in $(seq 1 60); do curl -fsS http://localhost:3000/api/health > /dev/null && break; sleep 1; done
+          pnpm test:e2e
+      - name: Server log (on failure)
+        if: failure()
+        run: tail -n 200 next.log || true
+
+  deploy:
+    name: Deploy to flamesburton.uk
+    needs: ci
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: production
+      url: https://flamesburton.uk
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check deploy secrets are set
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          missing=""
+          for v in SSH_HOST SSH_USER SSH_PRIVATE_KEY SSH_KNOWN_HOSTS; do [ -n "${!v}" ] || missing="$missing $v"; done
+          if [ -n "$missing" ]; then echo "::error::Missing repository secrets:$missing (see docs/deploy.md)"; exit 1; fi
+
+      - name: Set up SSH
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_deploy && chmod 600 ~/.ssh/id_deploy
+          printf '%s\n' "${{ secrets.SSH_KNOWN_HOSTS }}" > ~/.ssh/known_hosts && chmod 644 ~/.ssh/known_hosts
+
+      - name: Package this commit
+        run: git archive --format=tar.gz -o release.tgz "$GITHUB_SHA"
+
+      - name: Upload and release on the server
+        env:
+          HOST: ${{ secrets.SSH_HOST }}
+          USER: ${{ secrets.SSH_USER }}
+          PORT: ${{ secrets.SSH_PORT || '22' }}
+        run: |
+          SSH="ssh -i ~/.ssh/id_deploy -p $PORT -o BatchMode=yes"
+          scp -i ~/.ssh/id_deploy -P "$PORT" -o BatchMode=yes release.tgz "$USER@$HOST:/tmp/flamesburton-$GITHUB_SHA.tgz"
+          $SSH "$USER@$HOST" "bash -s -- $GITHUB_SHA" < deploy/remote-deploy.sh
+
+      - name: Check the live site
+        run: |
+          for i in $(seq 1 10); do curl -fsS https://flamesburton.uk/api/health && exit 0; sleep 3; done
+          echo "::warning::https://flamesburton.uk/api/health did not answer (DNS/SSL not set up yet?)"

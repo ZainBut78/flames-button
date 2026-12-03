@@ -1,0 +1,650 @@
+{
+  "source": "Pexels (pexels.com/license — free for commercial use)",
+  "photos": {
+    "0-33l-7up": {
+      "photographer": "Leah Newhouse",
+      "pexels": "https://www.pexels.com/photo/woman-sipping-soda-3085105/",
+      "alt": "A young woman enjoying a 7UP soda in an indoor setting, creating a relaxed atmosphere."
+    },
+    "0-33l-pepsi": {
+      "photographer": "Olena Bohovyk",
+      "pexels": "https://www.pexels.com/photo/a-can-of-pepsi-max-in-the-grass-12040256/",
+      "alt": "A Pepsi Max can in a lush field of green grass with white flowers, blurred background."
+    },
+    "1-5l-7up": {
+      "photographer": "prasannabaarathi",
+      "pexels": "https://www.pexels.com/photo/photograph-of-a-glass-with-soda-water-4045205/",
+      "alt": "A tall glass of lime soda with ice and citrus fruits on a sunny day."
+    },
+    "1-5l-pepsi": {
+      "photographer": "Izabella Bedő",
+      "pexels": "https://www.pexels.com/photo/pepsi-cola-soda-bottle-on-white-surface-988949/",
+      "alt": "Classic vintage Pepsi Cola glass bottle with cap casting a shadow. Perfect for retro-themed visuals."
+    },
+    "any-2x-large-pizza": {
+      "photographer": "KoolShooters",
+      "pexels": "https://www.pexels.com/photo/top-view-of-two-pizzas-on-a-table-7142957/",
+      "alt": "Top view of delicious pizzas in boxes with a refreshing drink, perfect for a cozy meal."
+    },
+    "banana-milkshake": {
+      "photographer": "alleksana",
+      "pexels": "https://www.pexels.com/photo/close-up-shot-of-milkshakes-6463660/",
+      "alt": "Close-up of four assorted milkshakes with various toppings in glass jars."
+    },
+    "bargain-bucket-10-pieces": {
+      "photographer": "chicken mackay",
+      "pexels": "https://www.pexels.com/photo/shallow-focus-photo-of-delicious-fried-chickens-in-a-bucket-5474676/",
+      "alt": "Mouth-watering fried chicken in a bucket displayed beautifully with blurred vegetables in the background."
+    },
+    "bbq-chicken-pizza": {
+      "photographer": "Snappr",
+      "pexels": "https://www.pexels.com/photo/delicious-bbq-chicken-pizza-on-wooden-table-29839587/",
+      "alt": "Savor a mouthwatering BBQ chicken pizza with melted cheese and onions."
+    },
+    "bbq-margherita-pizza": {
+      "photographer": "pedro furtado",
+      "pexels": "https://www.pexels.com/photo/delicious-barbecue-chicken-pizza-on-wooden-table-33458049/",
+      "alt": "Savory barbecue chicken pizza topped with creamy sauce on a rustic wooden table."
+    },
+    "bbq-special-kebab": {
+      "photographer": "Mohamed  Olwy",
+      "pexels": "https://www.pexels.com/photo/grilled-beef-skewers-on-charcoal-grill-37080266/",
+      "alt": "Juicy beef skewers sizzling on an open charcoal grill, perfect for summer BBQ."
+    },
+    "burger-meal-1": {
+      "photographer": "Albert Kayenda",
+      "pexels": "https://www.pexels.com/photo/delicious-cheeseburger-with-crispy-french-fries-40690540/",
+      "alt": "Close-up of a scrumptious cheeseburger with a serving of crispy French fries in a metal basket."
+    },
+    "burger-meal-2": {
+      "photographer": "Mounir Salah",
+      "pexels": "https://www.pexels.com/photo/cheeseburger-pepsi-and-bucket-of-fries-14701528/",
+      "alt": "Appetizing cheeseburger served with fries and soda for a perfect fast food meal."
+    },
+    "cheeseburger": {
+      "photographer": "The Good Burger",
+      "pexels": "https://www.pexels.com/photo/close-up-of-a-hamburger-12325277/",
+      "alt": "Mouthwatering close-up of a cheeseburger with fresh lettuce, tomato, and melted cheese."
+    },
+    "chicken": {
+      "photographer": "Terrance Barksdale",
+      "pexels": "https://www.pexels.com/photo/fried-chicken-on-paper-towel-9872916/",
+      "alt": "Golden brown fried chicken wings on a paper towel, showcasing a delicious, crispy texture."
+    },
+    "chicken-and-mushroom-pizza": {
+      "photographer": "Rahul Sapra",
+      "pexels": "https://www.pexels.com/photo/pizza-on-brown-wooden-table-11485225/",
+      "alt": "Delicious chicken and mushroom pizza on wooden board, perfect for food enthusiasts."
+    },
+    "chicken-and-sweetcorn-pizza": {
+      "photographer": "pedro furtado",
+      "pexels": "https://www.pexels.com/photo/delicious-corn-and-chicken-pizza-with-cheese-31450857/",
+      "alt": "Close-up of a corn and chicken pizza topped with cheese, on a wooden table."
+    },
+    "chicken-burger-meal": {
+      "photographer": "ᗩᑎᑌᑭKᑌᗰᎪᏒ PATEL",
+      "pexels": "https://www.pexels.com/photo/fries-cheeseburger-and-bottle-of-cola-20722062/",
+      "alt": "A mouth-watering fast food meal featuring a burger, fries, and Jarritos Mexican Cola on a vibrant background."
+    },
+    "chicken-fillet-burger": {
+      "photographer": "Qamar Rehman",
+      "pexels": "https://www.pexels.com/photo/close-up-photo-of-delicious-chicken-burger-11354487/",
+      "alt": "Mouth-watering crispy chicken burger with fresh lettuce on a black plate."
+    },
+    "chicken-fillet-burger-meal": {
+      "photographer": "Nathan J Hilton",
+      "pexels": "https://www.pexels.com/photo/person-holding-a-beef-burger-10935114/",
+      "alt": "Delicious crispy chicken burger with lettuce and creamy sauce held above a plate of fries."
+    },
+    "chicken-meal-1": {
+      "photographer": "Tochukwu  Ekeh",
+      "pexels": "https://www.pexels.com/photo/delicious-fried-chicken-with-plantains-and-fries-takeout-38644468/",
+      "alt": "Tasty meal of fried chicken, plantains, and fries in a takeaway box from The Big Breakfast."
+    },
+    "chicken-nuggets": {
+      "photographer": "Evgeniya Davydova",
+      "pexels": "https://www.pexels.com/photo/close-up-photography-of-nuggets-11710530/",
+      "alt": "Golden crispy chicken nuggets perfectly breaded for a tasty treat."
+    },
+    "chicken-steak-burger": {
+      "photographer": "Victor Cayke",
+      "pexels": "https://www.pexels.com/photo/bun-wuth-vegetables-on-wooden-tray-17300434/",
+      "alt": "Appetizing chicken burger with lettuce and cheese on a wooden tray."
+    },
+    "chicken-steak-burger-meal": {
+      "photographer": "Busenur Demirkan",
+      "pexels": "https://www.pexels.com/photo/delicious-chicken-burger-with-crispy-fries-33253846/",
+      "alt": "Mouthwatering chicken burger with lettuce and fries, perfect for fast food lovers."
+    },
+    "chicken-strip-meal-2": {
+      "photographer": "Mahmut Zeytin",
+      "pexels": "https://www.pexels.com/photo/delicious-fast-food-meal-with-fries-and-coleslaw-36879217/",
+      "alt": "Crispy fried chicken, golden fries, coleslaw, and sauce served on a tray."
+    },
+    "chicken-strips": {
+      "photographer": "Chan Walrus",
+      "pexels": "https://www.pexels.com/photo/close-up-photo-of-fritters-1059943/",
+      "alt": "Delicious crispy fried chicken tenders served with a fresh green salad and dipping sauce."
+    },
+    "chicken-tikka-and-fries-on-naan": {
+      "photographer": "Tim  Samuel",
+      "pexels": "https://www.pexels.com/photo/person-eating-pita-and-meat-for-lunch-5835339/",
+      "alt": "Crop anonymous person eating tasty meat with vegetables and pita for dinner in cafe"
+    },
+    "chicken-tikka-and-fries-on-tray": {
+      "photographer": "Mahmut Zeytin",
+      "pexels": "https://www.pexels.com/photo/delicious-fast-food-meal-with-rice-and-fries-36879209/",
+      "alt": "Appetizing chicken kabob with yellow rice and fries from Shawarma King."
+    },
+    "chicken-tikka-breast-kebab": {
+      "photographer": "Ahmad No More",
+      "pexels": "https://www.pexels.com/photo/chicken-tikka-on-a-silverware-6522616/",
+      "alt": "Mouth-watering chicken tikka served with fresh garnishes and sauces in a traditional setting."
+    },
+    "chicken-tikka-breast-kebab-with-green-peppers-and-fried-onions": {
+      "photographer": "Oben Kural",
+      "pexels": "https://www.pexels.com/photo/a-dish-with-chicken-fries-and-vegetables-18062056/",
+      "alt": "Delicious grilled chicken served with fries, tomatoes, and vegetables on a wooden cutting board."
+    },
+    "chicken-tikka-wrap": {
+      "photographer": "Mohammad Fahim",
+      "pexels": "https://www.pexels.com/photo/delicious-chicken-shawarma-wraps-close-up-40262789/",
+      "alt": "Tantalizing chicken shawarma wraps with fresh vegetables and sauce, wrapped in foil, on a plate."
+    },
+    "chicken-wrap": {
+      "photographer": "bams awey",
+      "pexels": "https://www.pexels.com/photo/meats-and-vegetables-on-black-oval-sizzling-plate-2015191/",
+      "alt": "Delicious grilled chicken with peppers and onion wrapped in soft flatbread on a sizzling plate."
+    },
+    "chicken-wrap-meal": {
+      "photographer": "Cristhian  David Duarte",
+      "pexels": "https://www.pexels.com/photo/delicious-chicken-wrap-with-fries-on-plate-32538756/",
+      "alt": "Tasty chicken wrap with fresh vegetables and fries, perfect for lunch or dinner."
+    },
+    "chocolate-milkshake": {
+      "photographer": "Denys Gromov",
+      "pexels": "https://www.pexels.com/photo/glass-with-chocolate-cocktail-18142621/",
+      "alt": "Creamy chocolate milkshake in a tall glass with chocolate drizzle on a neutral background."
+    },
+    "chocolate-yazoo-0-33l": {
+      "photographer": "Darcy Lawrey",
+      "pexels": "https://www.pexels.com/photo/milk-being-poured-in-blue-ceramic-bowl-with-cookies-672974/",
+      "alt": "Close-up of milk being poured into a dark bowl with breakfast cereal, creating a calm morning scene."
+    },
+    "coleslaw": {
+      "photographer": "makafood",
+      "pexels": "https://www.pexels.com/photo/close-up-shot-of-a-vegetable-salad-in-a-bowl-9045146/",
+      "alt": "A vibrant and healthy vegetable salad with lemon and dressing, perfect for a nutritious meal."
+    },
+    "create-your-own-pizza": {
+      "photographer": "tugay aydın",
+      "pexels": "https://www.pexels.com/photo/sliced-ingredients-on-cutting-board-5627895/",
+      "alt": "From above of meat sausages and vegetables with grated cheese placed on wooden cutting board on black background"
+    },
+    "desi-pizza": {
+      "photographer": "Kuldip vadadoriya",
+      "pexels": "https://www.pexels.com/photo/pizza-19081127/",
+      "alt": "A mouth-watering paneer pizza topped with fresh herbs on a wooden plate."
+    },
+    "diet-coca-cola-1-5l": {
+      "photographer": "Berke  Can",
+      "pexels": "https://www.pexels.com/photo/coca-cola-bottles-on-gray-background-9107277/",
+      "alt": "Four classic Coca-Cola glass bottles displayed on a dark, minimalist background for a vintage look."
+    },
+    "diet-pepsi-1-5l": {
+      "photographer": "billow926",
+      "pexels": "https://www.pexels.com/photo/glass-pepsi-bottles-15392183/",
+      "alt": "A close-up of glass Pepsi bottles arranged in a blue plastic crate, showcasing a vibrant beverage display."
+    },
+    "donner-and-chicken-tikka-mixed-kebab": {
+      "photographer": "Mohamed  Olwy",
+      "pexels": "https://www.pexels.com/photo/mixed-grilled-meats-platter-with-vegetables-36734922/",
+      "alt": "A delicious platter of assorted grilled meats and vegetables served on a rustic plate."
+    },
+    "donner-and-chicken-tikka-with-fries-on-naan": {
+      "photographer": "Engin Akyurt",
+      "pexels": "https://www.pexels.com/photo/cooked-food-on-white-ceramic-plate-7776553/",
+      "alt": "A mouth-watering close-up of a Middle Eastern kebab dish served with rice and vegetables."
+    },
+    "donner-and-chicken-tikka-wrap": {
+      "photographer": "Valeria Boltneva",
+      "pexels": "https://www.pexels.com/photo/close-up-of-doner-18330008/",
+      "alt": "Close-up of a freshly grilled doner wrap, showcasing its texture and appeal."
+    },
+    "donner-and-chicken-tikka-wrap-meal": {
+      "photographer": "Ahmed Bhutta",
+      "pexels": "https://www.pexels.com/photo/meat-and-fries-on-white-ceramic-plate-7564714/",
+      "alt": "A mouth-watering Middle Eastern shawarma platter with fries and fresh vegetables."
+    },
+    "donner-and-fries-on-naan": {
+      "photographer": "Shawkat Galib",
+      "pexels": "https://www.pexels.com/photo/doner-fries-and-pide-behind-15202777/",
+      "alt": "Close-up of a hearty Turkish wrap served with crispy fries and dipping sauce."
+    },
+    "donner-and-lamb-shish-mixed-kebab": {
+      "photographer": "Denys Gromov",
+      "pexels": "https://www.pexels.com/photo/close-up-shot-of-a-dish-on-a-plate-4899822/",
+      "alt": "A colorful Middle Eastern mixed grill with kebabs, veggies, and sides on a serving board."
+    },
+    "donner-and-shish-wrap": {
+      "photographer": "Denys Gromov",
+      "pexels": "https://www.pexels.com/photo/close-up-shot-of-a-dish-on-a-plate-4899802/",
+      "alt": "Plate of grilled wraps with crispy fries, sauce, and dips on blue wooden table."
+    },
+    "donner-and-shish-wrap-meal": {
+      "photographer": "Mahmut Zeytin",
+      "pexels": "https://www.pexels.com/photo/delicious-shawarma-fast-food-meal-with-fries-36879206/",
+      "alt": "Mouth-watering shawarma platter with fries on a tray, including dipping sauces and vibrant packaging."
+    },
+    "donner-burger": {
+      "photographer": "Patrick",
+      "pexels": "https://www.pexels.com/photo/close-up-shot-of-a-delicious-doner-kebab-wrap-38337105/",
+      "alt": "Appetizing close-up of a döner kebab wrap with crispy lettuce, wrapped in foil, shot in Kapfenberg, Austria."
+    },
+    "donner-burger-meal": {
+      "photographer": "Mike C",
+      "pexels": "https://www.pexels.com/photo/juicy-cheeseburger-with-fries-on-rustic-table-38895881/",
+      "alt": "Appetizing cheeseburger with bacon and fries served on a red plate. Perfect for food photography enthusiasts."
+    },
+    "donner-chicken-tikka-and-fries-tray": {
+      "photographer": "Shardar Tarikul Islam",
+      "pexels": "https://www.pexels.com/photo/meat-in-box-8973185/",
+      "alt": "Close-up of delicious grilled meat skewers in a foil tray, ready to serve."
+    },
+    "donner-kebab": {
+      "photographer": "Oben Kural",
+      "pexels": "https://www.pexels.com/photo/doner-kebab-with-chips-on-plate-18062061/",
+      "alt": "Delicious traditional Turkish doner kebab served with fries, rice, and vegetables. Perfect for food enthusiasts."
+    },
+    "donner-kebab-with-green-peppers-and-fried-onions": {
+      "photographer": "Yasin Onuş",
+      "pexels": "https://www.pexels.com/photo/traditional-turkish-doner-kebab-in-bursa-37329604/",
+      "alt": "Savor the authentic taste of Turkish Doner Kebab with roasted vegetables in Bursa, Türkiye."
+    },
+    "donner-pizza": {
+      "photographer": "Horizon Content",
+      "pexels": "https://www.pexels.com/photo/close-up-photo-of-delicious-looking-pizza-3727192/",
+      "alt": "Mouth-watering close-up of pepperoni pizza with onions and herbs."
+    },
+    "donner-wrap-meal": {
+      "photographer": "Peyman Hamsayeh",
+      "pexels": "https://www.pexels.com/photo/delicious-doner-kebab-with-fries-on-wooden-table-34106235/",
+      "alt": "Tasty doner kebab roll with French fries and herbs on a wooden surface."
+    },
+    "dr-pepper-0-33l": {
+      "photographer": "Brandon Richardson",
+      "pexels": "https://www.pexels.com/photo/a-person-taking-out-a-dr-pepper-soda-9468462/",
+      "alt": "Close-up of a hand taking a Dr Pepper can from a refrigerator with colorful reflections."
+    },
+    "egg-burger": {
+      "photographer": "Andrei Marina",
+      "pexels": "https://www.pexels.com/photo/photograph-of-french-fries-near-burgers-7786563/",
+      "alt": "Close-up of gourmet burgers, crispy fries, and a pint of craft beer on a rustic table setting."
+    },
+    "egg-burger-meal": {
+      "photographer": "Rafael pereira",
+      "pexels": "https://www.pexels.com/photo/cheeseburger-with-fries-24595881/",
+      "alt": "Close-up of a mouthwatering cheeseburger with fries on a dark background."
+    },
+    "empire-fillet-burger": {
+      "photographer": "Youssef Samuil",
+      "pexels": "https://www.pexels.com/photo/burger-with-meat-27049620/",
+      "alt": "Mouth-watering double stacked fried chicken burger with lettuce and sauce on a table."
+    },
+    "empire-fillet-burger-meal": {
+      "photographer": "Oswald Yaw El-Saboath",
+      "pexels": "https://www.pexels.com/photo/burger-and-fries-on-a-wooden-tray-9975765/",
+      "alt": "Delicious crispy chicken burger served with french fries on a wooden tray."
+    },
+    "family-meal": {
+      "photographer": "Amar  Preciado",
+      "pexels": "https://www.pexels.com/photo/junkfood-on-table-in-pizzeria-19786209/",
+      "alt": "A mouthwatering spread of pizzas and chicken wings with a refreshing drink, perfect for sharing."
+    },
+    "family-special-kebab": {
+      "photographer": "Ahmed Elzoheiry",
+      "pexels": "https://www.pexels.com/photo/top-view-of-a-kebab-plate-15781023/",
+      "alt": "Delicious Middle Eastern kebab platter with various meats and fresh vegetables, top view."
+    },
+    "fish-chips-nan": {
+      "photographer": "Rachel Claire",
+      "pexels": "https://www.pexels.com/photo/food-on-white-ceramic-plate-5863643/",
+      "alt": "Top view of crispy fish and chips with fresh salad and tartar sauce on a wooden table."
+    },
+    "fish-fillet-burger": {
+      "photographer": "Anthony Rahayel",
+      "pexels": "https://www.pexels.com/photo/crispy-fish-sandwich-with-french-fries-on-plate-39042551/",
+      "alt": "Delicious crispy fish sandwich served with a side of golden French fries on a stylish plate for a perfect meal."
+    },
+    "fish-fillet-burger-meal": {
+      "photographer": "Mariam x",
+      "pexels": "https://www.pexels.com/photo/crispy-chicken-burger-and-fries-on-wooden-board-34407059/",
+      "alt": "Delicious crispy chicken burger with lettuce and a side of golden fries for a perfect meal."
+    },
+    "flames-special-pizza": {
+      "photographer": "Jonathan Hidalgo",
+      "pexels": "https://www.pexels.com/photo/top-view-of-pizzas-with-different-toppings-19130050/",
+      "alt": "Tantalizing selection of gourmet pizzas with fresh toppings in Mexico City's vibrant dining scene."
+    },
+    "garlic-bread": {
+      "photographer": "nikhil bali",
+      "pexels": "https://www.pexels.com/photo/garlic-bread-on-white-ceramic-plate-13062441/",
+      "alt": "Close-up of delicious garlic bread with dip on a wooden table."
+    },
+    "garlic-bread-with-cheese": {
+      "photographer": "Markus Winkler",
+      "pexels": "https://www.pexels.com/photo/delicious-cheesy-italian-bread-on-metal-plate-30869077/",
+      "alt": "Freshly baked Italian cheesy bread served on a metal plate for a tasty meal."
+    },
+    "garlic-bread-with-cheese-and-onion": {
+      "photographer": "Christina Voinova",
+      "pexels": "https://www.pexels.com/photo/food-with-mushrooms-and-leaves-7368067/",
+      "alt": "Close-up of freshly baked bread with cheese, spinach, and fresh herbs."
+    },
+    "garlic-bread-with-cheese-onion-and-mushroom": {
+      "photographer": "Mateusz Feliksik",
+      "pexels": "https://www.pexels.com/photo/close-up-of-bread-13427800/",
+      "alt": "Close-up of toasted bread with mushrooms and cheese, garnished with chives, for a delicious breakfast."
+    },
+    "garlic-dip": {
+      "photographer": "Demian Grygorchuk",
+      "pexels": "https://www.pexels.com/photo/a-flatlay-of-a-white-sauce-in-a-glass-bowl-8053728/",
+      "alt": "A creamy white sauce elegantly presented with garlic and olives on a slate board."
+    },
+    "garlic-mushrooms": {
+      "photographer": "Mahmoud Salem",
+      "pexels": "https://www.pexels.com/photo/gourmet-beef-dish-with-onion-rings-and-mushrooms-31064139/",
+      "alt": "Exquisite beef tenderloin topped with onion rings, mushrooms, and rosemary on a black plate."
+    },
+    "ham-and-mushroom-pizza": {
+      "photographer": "Nadin Sh",
+      "pexels": "https://www.pexels.com/photo/pizza-with-ham-and-mushroom-toppings-12288354/",
+      "alt": "Close-up of a homemade pizza topped with ham, mushrooms, and fresh herbs."
+    },
+    "ham-and-pineapple-pizza": {
+      "photographer": "Collab Media",
+      "pexels": "https://www.pexels.com/photo/a-pizza-with-cheese-and-eggs-on-top-27582703/",
+      "alt": "A mouthwatering Hawaiian pizza topped with cheese and pineapple on a dark background."
+    },
+    "hot-and-spicy-pizza": {
+      "photographer": "Shameel mukkath",
+      "pexels": "https://www.pexels.com/photo/close-up-photo-of-a-food-5639555/",
+      "alt": "Delicious chicken pizza topped with vibrant bell peppers, jalapenos, and cilantro on a wooden board."
+    },
+    "hot-chilli-dip": {
+      "photographer": "Giovanna Kamimura",
+      "pexels": "https://www.pexels.com/photo/three-jars-with-red-sauces-25003519/",
+      "alt": "A close-up of three jars filled with vibrant red chili sauces on a red and white checkered tablecloth."
+    },
+    "jalapeno-cheesy-bites": {
+      "photographer": "Jayce",
+      "pexels": "https://www.pexels.com/photo/close-up-of-crispy-deep-fried-peppers-27098118/",
+      "alt": "Mouthwatering fried jalapeño poppers on a plate with two delicious dipping sauces."
+    },
+    "kids-meal-1": {
+      "photographer": "Alejandro Aznar",
+      "pexels": "https://www.pexels.com/photo/playful-dinosaur-nuggets-with-fries-and-ketchup-28525152/",
+      "alt": "A plate of dinosaur-shaped nuggets with crispy fries and ketchup. Perfect for kids' meals."
+    },
+    "kids-meal-2": {
+      "photographer": "Albima",
+      "pexels": "https://www.pexels.com/photo/colorful-play-food-set-with-burger-and-fries-30725847/",
+      "alt": "Playful artificial food set with burger, fries, and ketchup."
+    },
+    "lamb-shish-and-chicken-tikka-kebab": {
+      "photographer": "Kemal Can",
+      "pexels": "https://www.pexels.com/photo/delicious-grilled-kebab-with-vegetables-on-flatbread-37322912/",
+      "alt": "Appetizing grilled kebab served on flatbread with roasted vegetables on a textured plate."
+    },
+    "lamb-shish-kebab": {
+      "photographer": "Mustafa  Erdağ",
+      "pexels": "https://www.pexels.com/photo/grilled-shish-kebab-with-tomato-pearl-barley-and-vegetables-on-a-plate-15388082/",
+      "alt": "Delicious grilled shish kebab served with fresh vegetables, herbs, and spices on a plate."
+    },
+    "lamb-shish-kebab-with-green-peppers-and-fried-onions": {
+      "photographer": "mefodiy",
+      "pexels": "https://www.pexels.com/photo/a-close-up-shot-of-delicious-shashlik-8707683/",
+      "alt": "Delicious and juicy meat skewers grilling on an outdoor barbecue, perfect for a summer cookout."
+    },
+    "margherita-pizza": {
+      "photographer": "Sonali Mehta",
+      "pexels": "https://www.pexels.com/photo/delicious-margherita-pizza-with-fresh-toppings-31596394/",
+      "alt": "Close-up of a fresh Margherita pizza with tomatoes and basil. Perfect for Italian cuisine promotions."
+    },
+    "masala-fish": {
+      "photographer": "Milton Das",
+      "pexels": "https://www.pexels.com/photo/crispy-fried-fish-on-elegant-black-platter-35267272/",
+      "alt": "Delicious crispy fried fish served with lemon and chili on a stylish black plate."
+    },
+    "masala-fish-on-naan-with-fries": {
+      "photographer": "Adrian Newell",
+      "pexels": "https://www.pexels.com/photo/close-up-of-a-meal-9725989/",
+      "alt": "A close-up of crispy fish and chips with a lemon wedge, perfect for a delicious meal."
+    },
+    "meal-chicken": {
+      "photographer": "Mahmut Zeytin",
+      "pexels": "https://www.pexels.com/photo/fast-food-meal-with-fried-chicken-and-fries-36879224/",
+      "alt": "Top view of fried chicken, fries, and sauces served in a fast food tray."
+    },
+    "meat-feast-pizza": {
+      "photographer": "pedro furtado",
+      "pexels": "https://www.pexels.com/photo/delicious-gourmet-meat-pizza-on-wooden-table-33457529/",
+      "alt": "Appetizing meat-loaded pizza with shredded cheese, served on a wooden table for a perfect meal."
+    },
+    "mexican-hot-pizza": {
+      "photographer": "Javier Cambero",
+      "pexels": "https://www.pexels.com/photo/vegetable-pizza-on-wooden-plate-20058012/",
+      "alt": "Close-up of a vegetable pizza with olives on a wooden board in a cozy restaurant setting."
+    },
+    "mild-chilli-dip": {
+      "photographer": "gabriel bodhi",
+      "pexels": "https://www.pexels.com/photo/fried-meatball-indonesian-style-with-chopstick-and-sauce-28371796/",
+      "alt": "A tempting Indonesian snack served with a side of spicy sweet chili sauce on a wooden table."
+    },
+    "mint-yoghurt-dip": {
+      "photographer": "Shameel mukkath",
+      "pexels": "https://www.pexels.com/photo/green-olives-on-wooden-surface-5191837/",
+      "alt": "Close-up of tzatziki with olive oil, mint, and herbs served in a white bowl."
+    },
+    "mirinda-orange-0-33l": {
+      "photographer": "Erik Mclean",
+      "pexels": "https://www.pexels.com/photo/a-can-of-drink-over-a-wooden-table-9170109/",
+      "alt": "Aerial shot of a beverage can on a wooden table, highlighting the pull tab for refreshment."
+    },
+    "mirinda-strawberry-0-33l": {
+      "photographer": "Erick Ortega",
+      "pexels": "https://www.pexels.com/photo/refreshing-strawberry-drink-in-glass-jar-36673074/",
+      "alt": "Vibrant strawberry beverage in a glass jar surrounded by fresh strawberries on dark cloth."
+    },
+    "munch-box": {
+      "photographer": "Jahra Tasfia Reza",
+      "pexels": "https://www.pexels.com/photo/crispy-chicken-nuggets-with-dip-on-rustic-plate-39853099/",
+      "alt": "Golden crispy chicken nuggets paired with ketchup and fresh herbs on a wooden plate."
+    },
+    "nuggets-and-fries": {
+      "photographer": "Engin Akyurt",
+      "pexels": "https://www.pexels.com/photo/a-bunch-of-delicious-crispy-nuggets-on-a-stainless-food-tray-5374414/",
+      "alt": "Close-up of crispy nuggets and French fries in a buffet setup, perfect for fast food or catering imagery."
+    },
+    "onion-rings": {
+      "photographer": "Hombre de Goma",
+      "pexels": "https://www.pexels.com/photo/pouring-honey-on-pastry-17313960/",
+      "alt": "Close-up of crispy onion rings with barbecue sauce being poured, highlighting delicious food photography."
+    },
+    "pepperoni-feast-pizza": {
+      "photographer": "Alejandro Aznar",
+      "pexels": "https://www.pexels.com/photo/a-pepperoni-pizza-on-the-table-12557605/",
+      "alt": "A freshly baked pepperoni pizza on a wooden table with sauce and a glass of milk."
+    },
+    "pizza-deal-1": {
+      "photographer": "Diego Auquilla",
+      "pexels": "https://www.pexels.com/photo/delicious-pepperoni-pizza-meal-with-pepsi-29418865/",
+      "alt": "Tasty pepperoni pizza served with crispy chicken, chips, and Pepsi."
+    },
+    "pizza-deal-2": {
+      "photographer": "Polina Tankilevitch",
+      "pexels": "https://www.pexels.com/photo/coca-cola-can-beside-pizza-on-white-table-4109118/",
+      "alt": "Top view of pepperoni pizza, soda, and chips for a delicious meal."
+    },
+    "pizza-deal-3": {
+      "photographer": "Sylwester Ficek",
+      "pexels": "https://www.pexels.com/photo/delicious-fast-food-feast-with-pizza-and-sides-32116402/",
+      "alt": "A visually appetizing array of pizza, fries, onion rings, shrimp and cheese dip."
+    },
+    "pizza-deal-4": {
+      "photographer": "pedro furtado",
+      "pexels": "https://www.pexels.com/photo/gourmet-pizza-topped-with-fries-and-sauce-31450848/",
+      "alt": "Close-up of a unique pizza topped with crispy fries and savory sauce on a wooden board, perfect for fast food lovers."
+    },
+    "pizza-donner-deal": {
+      "photographer": "Sami  Abdullah",
+      "pexels": "https://www.pexels.com/photo/traditional-food-in-plates-on-table-8616672/",
+      "alt": "A vibrant display of Middle Eastern dishes with pizza and colorful dips on a decorated table."
+    },
+    "plain-burger-meal": {
+      "photographer": "Mike C",
+      "pexels": "https://www.pexels.com/photo/delicious-burger-and-fries-on-wooden-board-38896819/",
+      "alt": "Mouth-watering burger with fries served on wooden board, perfect for fast food lovers."
+    },
+    "red-bull-energy-drink-250ml": {
+      "photographer": "Sanket Sawale",
+      "pexels": "https://www.pexels.com/photo/cans-of-red-bull-17423276/",
+      "alt": "Close-up of chilled Red Bull cans with water droplets, reflecting vibrant neon lighting."
+    },
+    "rubicon-guava-0-33l": {
+      "photographer": "Quang Nguyen Vinh",
+      "pexels": "https://www.pexels.com/photo/guava-fruit-and-drink-2134037/",
+      "alt": "Delicious guava smoothie served in a glass with tropical decor, perfect for a refreshing summer treat."
+    },
+    "salad-and-cheese-wrap": {
+      "photographer": "Kritsana (Kid) Takhai",
+      "pexels": "https://www.pexels.com/photo/fresh-vegetable-wraps-with-salad-on-a-plate-30392949/",
+      "alt": "Healthy wraps filled with vegetables served with fresh salad on a white plate."
+    },
+    "salad-and-cheese-wrap-meal": {
+      "photographer": "Mohamed  Olwy",
+      "pexels": "https://www.pexels.com/photo/delicious-beef-wrap-with-fries-on-wooden-plate-36750266/",
+      "alt": "Appetizing beef wrap with cheese and lettuce served with golden fries on a wooden plate."
+    },
+    "seafood-pizza": {
+      "photographer": "FAÍSCA  CRIATIVA",
+      "pexels": "https://www.pexels.com/photo/close-up-shot-of-pizza-12314829/",
+      "alt": "Delicious cheese-crust pizza topped with juicy shrimp on a dark background."
+    },
+    "seekh-kebab": {
+      "photographer": "Ahmad No More",
+      "pexels": "https://www.pexels.com/photo/mutton-seekh-kebab-and-sauces-6522658/",
+      "alt": "A vibrant display of seekh kebab with naan, sauces, and garnishes, capturing the essence of Middle Eastern cuisine."
+    },
+    "shish-wrap": {
+      "photographer": "Valeria Boltneva",
+      "pexels": "https://www.pexels.com/photo/roasted-meat-with-vegetables-18330987/",
+      "alt": "Close-up of grilled meat and vegetables served on flatbread, garnished with fresh herbs and onions."
+    },
+    "shish-wrap-meal": {
+      "photographer": "Omar B Shokerat",
+      "pexels": "https://www.pexels.com/photo/rolls-and-potatoes-served-in-a-restaurant-18177337/",
+      "alt": "Delicious Middle Eastern wraps and seasoned potato fries. Perfect for casual dining or food photography."
+    },
+    "single-cheese-burger": {
+      "photographer": "Jonathan Borba",
+      "pexels": "https://www.pexels.com/photo/close-up-of-a-cheeseburger-19247567/",
+      "alt": "Close-up of a classic cheeseburger with melted cheese and beef patty on a bun."
+    },
+    "special-burger": {
+      "photographer": "Mounir Salah",
+      "pexels": "https://www.pexels.com/photo/a-yummy-fast-food-meal-14710214/",
+      "alt": "Mouthwatering double cheeseburger with fries and a can of Pepsi on a wooden board."
+    },
+    "special-burger-meal": {
+      "photographer": "Mounir Salah",
+      "pexels": "https://www.pexels.com/photo/close-up-shot-of-delicious-cheeseburger-and-french-fries-on-wooden-surface-14710217/",
+      "alt": "Close-up of a double cheeseburger with fries served on a wooden surface, showcasing fast food appeal."
+    },
+    "special-kebab": {
+      "photographer": "Mustafa  Erdağ",
+      "pexels": "https://www.pexels.com/photo/view-of-a-kebab-dish-on-a-plate-with-raw-ingredients-and-spices-lying-around-15390671/",
+      "alt": "Savory Turkish kebab served with fresh vegetables, spices, and bread, showcasing a traditional culinary delight."
+    },
+    "special-naan": {
+      "photographer": "Kunal Lakhotia",
+      "pexels": "https://www.pexels.com/photo/assorted-indian-breads-in-a-wicker-basket-28674556/",
+      "alt": "A variety of traditional Indian breads like naan and roti in a wicker basket, perfect for a delicious meal."
+    },
+    "spicy-dip-wrap": {
+      "photographer": "Albert Kayenda",
+      "pexels": "https://www.pexels.com/photo/delicious-szechuan-chicken-wrap-in-takeout-box-39994569/",
+      "alt": "Close-up of a Szechuan chicken wrap in a foam takeout box, perfect for a quick meal."
+    },
+    "spicy-wings": {
+      "photographer": "Huzaifa Bukhari",
+      "pexels": "https://www.pexels.com/photo/fried-meat-on-a-plate-16845330/",
+      "alt": "Close-up of spicy fried chicken wings on a dark plate, garnished with lettuce and herbs."
+    },
+    "strawberry-yazoo-0-33l": {
+      "photographer": "Charlotte May",
+      "pexels": "https://www.pexels.com/photo/bottle-with-milk-shake-against-blurred-background-5947034/",
+      "alt": "Glass bottle with tasty pink milk shake placed in room against blurred gray background"
+    },
+    "strippers-wedges-combo-box": {
+      "photographer": "Huzaifa Bukhari",
+      "pexels": "https://www.pexels.com/photo/plate-with-a-delicious-meal-16845749/",
+      "alt": "Delicious roasted chicken with sauce, vegetables, and potatoes served on a plate. Perfect for a gourmet meal."
+    },
+    "strippers-wings-combo-box": {
+      "photographer": "Cristian Arteaga",
+      "pexels": "https://www.pexels.com/photo/crispy-chicken-tenders-and-fries-with-sauces-37228290/",
+      "alt": "Delicious crispy chicken tenders served with fries and two dipping sauces on a white background."
+    },
+    "tandoori-hot-pizza": {
+      "photographer": "Alberta Studios",
+      "pexels": "https://www.pexels.com/photo/flat-lay-photo-of-yummy-foods-9792459/",
+      "alt": "A diverse selection of Indian curries and Italian pizzas in a vibrant flat lay setting."
+    },
+    "tomato-dip": {
+      "photographer": "Artem Podrez",
+      "pexels": "https://www.pexels.com/photo/person-putting-ketchup-on-fries-4728855/",
+      "alt": "Close-up of person pouring ketchup on fries in bowl outdoors."
+    },
+    "vegetarian-hot-pizza": {
+      "photographer": "Horizon Content",
+      "pexels": "https://www.pexels.com/photo/pizza-on-wooden-board-3761671/",
+      "alt": "Mouth-watering homemade pizza topped with fresh vegetables on a rustic wooden board."
+    },
+    "vegetarian-pizza": {
+      "photographer": "Shameel mukkath",
+      "pexels": "https://www.pexels.com/photo/mini-pizzas-on-a-tray-5112509/",
+      "alt": "Close-up of homemade mini pizzas with vibrant vegetables, perfect for snacks."
+    },
+    "veggie-burger-meal": {
+      "photographer": "Shameel mukkath",
+      "pexels": "https://www.pexels.com/photo/close-up-photograph-of-a-burger-with-cheese-5639459/",
+      "alt": "Close-up of a gourmet veggie burger with cheese, lettuce, and fries on the side, perfect for food lovers."
+    },
+    "water": {
+      "photographer": "Patrick",
+      "pexels": "https://www.pexels.com/photo/close-up-of-plastic-bottles-with-green-caps-31699476/",
+      "alt": "Focused view of three clear plastic bottles with green caps outdoors."
+    },
+    "wings-chicken-wings-meal": {
+      "photographer": "Lenon Mwamtobe",
+      "pexels": "https://www.pexels.com/photo/chicken-wings-and-fries-14661492/",
+      "alt": "Delicious fried chicken wings paired with crispy fries and garnished with herbs on a wooden platter."
+    },
+    "wrap-meal": {
+      "photographer": "Snappr",
+      "pexels": "https://www.pexels.com/photo/falafel-shawarma-wrap-with-fries-on-plate-29850814/",
+      "alt": "Delicious falafel shawarma wrap with crispy fries served on a plate in Santa Monica."
+    },
+    "zinger-fillet-burger": {
+      "photographer": "Anthony Rahayel",
+      "pexels": "https://www.pexels.com/photo/close-up-of-fast-food-19585042/",
+      "alt": "Crispy fried chicken sandwich topped with vibrant coleslaw and drizzled with spicy sauce, served in a paper wrapper."
+    },
+    "zinger-fillet-burger-meal": {
+      "photographer": "chicken mackay",
+      "pexels": "https://www.pexels.com/photo/close-up-shot-of-a-mouth-watering-chicken-burger-5474836/",
+      "alt": "Delicious crispy chicken burger topped with fresh lettuce and creamy sauce on a sesame bun."
+    }
+  }
+}
